@@ -15,6 +15,11 @@ files named `<num>.md`.
 - PRs: view, create, edit, comment, review, checks
 - API: `gh api repos/{owner}/{repo}/...`
 
+For ready and draft PRs, use the full `gh pr create` command in
+[step 4 of `/gish create`](../SKILL.md#create-backend-issuepr).
+Keep the approved repository, base, head, title and body snapshot.
+Append `--draft` only for an explicitly approved draft.
+
 **Common commands**:
 ```bash
 # read issue body + title as JSON
@@ -31,12 +36,6 @@ gh pr edit <num> --body-file gh/<num>.md
 
 # create issue
 gh issue create --title "..." --body "..."
-
-# create PR
-gh pr create --title "..." --body "..."
-
-# create PR as a draft (/gish create ... --draft)
-gh pr create --draft --title "..." --body "..."
 
 # list issues
 gh issue list --json number,title --limit 50
