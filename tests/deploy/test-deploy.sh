@@ -1779,6 +1779,10 @@ test_code_review_contract_assets() {
     assert_file_contains "$ROOT/skills/gish/SKILL.md" \
         'approval also covers whether it opens as a draft'
     assert_file_contains "$ROOT/skills/gish/SKILL.md" \
+        '`--draft` requires explicit approval to open a draft'
+    assert_file_contains "$ROOT/skills/gish/SKILL.md" \
+        '“Do not make this a draft” means ready for review'
+    assert_file_contains "$ROOT/skills/gish/SKILL.md" \
         'Never create a ready PR in order to'
     assert_file_contains \
         "$ROOT/skills/gish/references/review-publication.md" \

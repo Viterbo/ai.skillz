@@ -180,9 +180,12 @@ it afterwards takes neither back.
 1. Require a current human message approving the exact object kind,
    repository, title, rendered body, digest, and create action. For a
    PR, the approval also covers whether it opens as a draft:
-   `--draft` needs a message which says draft, and a message silent
-   on it approves a ready PR. When the message and the invocation
-   disagree, stop and ask.
+   - `--draft` requires explicit approval to open a draft. Merely
+     mentioning the word “draft” is not approval.
+   - “Do not make this a draft” means ready for review. An otherwise
+     complete approval that says nothing about state also means ready.
+   - If the intended state is unclear or conflicts with the presence
+     or absence of `--draft`, stop and ask before creating the PR.
 2. Recompute the body digest and refuse on mismatch.
 3. For PRs, verify the named base ref in the target repository and head ref in
    the approved head repository still resolve to the approved OIDs immediately
